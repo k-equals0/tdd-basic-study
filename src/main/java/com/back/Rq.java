@@ -33,9 +33,13 @@ public class Rq {
     }
 
     // 목록?page=1
-    public int getParamAsInt(String key){
+    public int getParamAsInt(String key, int defaultValue){
         String rst = getParam(key);
 
-        return Integer.parseInt(rst);
+        try {
+            return Integer.parseInt(rst);
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
     }
 }
