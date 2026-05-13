@@ -42,4 +42,13 @@ public class RqTest {
         String rst = rq.getParam("keywordType");
         assertThat(rst).isEqualTo("title");
     }
+
+    @Test
+    @DisplayName(value = "명령: 목록?keyword=자바&keywordType=title 일 때, rq.getParam(\"kewyordType\") -> \"title\"")
+    void t5() {
+
+        Rq rq = new Rq("목록?keyword=자바&keywordType=title");
+        String rst = rq.getParam("keywordType");
+        assertThat(rst).isEqualTo("title");
+    }
 }
