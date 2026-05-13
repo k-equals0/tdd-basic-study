@@ -67,4 +67,23 @@ public class RqTest {
         int rst = rq.getParamAsInt("page");
         assertThat(rst).isEqualTo(10);
     }
+
+    @Test
+    // 그냥 통과하더라도 파라미터 파싱 동작 보장을 위해 유지
+    @DisplayName(value = "명령: 목록?keyword=자바&keywordType=title&page=1 일 때, rq.getParam(\"keywordType\") -> \"title\"")
+    void t8() {
+
+        Rq rq = new Rq("목록?keyword=자바&keywordType=title&page=1");
+        String rst = rq.getParam("keywordType");
+        assertThat(rst).isEqualTo("title");
+    }
+
+    @Test
+    @DisplayName(value = "명령: 삭제?id=aaa 일 때, rq.getParamAsInt(\"id\", -1) -> -1")
+    void t9() {
+
+        Rq rq = new Rq("삭제?id=aaa");
+        int rst = rq.getParamAsInt("id", -1);
+        assertThat(rst).isEqualTo(-1);
+    }
 }
