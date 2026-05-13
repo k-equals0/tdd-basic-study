@@ -79,12 +79,22 @@ public class RqTest {
     }
 
     @Test
-    // 정수로 변환 불가능한 값이 들어왔을 때 예외처리
+    // 숫자가 아닌 값이 들어오면 defaultValue 반환
     @DisplayName(value = "명령: 삭제?id=aaa 일 때, rq.getParamAsInt(\"id\", -1) -> -1")
     void t9() {
 
         Rq rq = new Rq("삭제?id=aaa");
         int rst = rq.getParamAsInt("id", -1);
         assertThat(rst).isEqualTo(-1);
+    }
+
+    @Test
+    // 파라미터가 존재하지 않을 때 기본값 반환
+    @DisplayName(value = "명령: 목록?keyword=자바 일 때, rq.getParam(\"keywordType\", \"\") -> \"\"")
+    void t10() {
+
+        Rq rq = new Rq("목록?keyword=자바");
+        String rst = rq.getParam("keywordType", "");
+        assertThat(rst).isEqualTo("");
     }
 }
