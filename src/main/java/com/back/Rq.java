@@ -17,7 +17,7 @@ public class Rq {
     // 목록?keyword=자바
     // 목록?keywordType=title
     // 목록?keyword=자바&keywordType=title
-    public String getParam(String key) {
+    public String getParam(String key, String defaultValue) {
 
         String params = cmd.split("\\?")[1];
 
@@ -29,12 +29,12 @@ public class Rq {
                 return paramValue;
             }
         }
-        return "";
+        return defaultValue;
     }
 
     // 목록?page=1
     public int getParamAsInt(String key, int defaultValue){
-        String rst = getParam(key);
+        String rst = getParam(key, "");
 
         try {
             return Integer.parseInt(rst);
