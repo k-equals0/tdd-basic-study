@@ -8,19 +8,23 @@ public class Rq {
         this.cmd = cmd;
     }
 
+    // 수정?queryString
+    // queryString을 제외한 명령어 반환
     public String getActionName() {
         return cmd.split("\\?")[0];
     }
 
+    // 목록?keyword=자바
+    // 목록?keywordType=title
     public String getParam(String key) {
-        if(cmd.equals("목록?keyword=자바")) {
-            return "자바";
-        }
 
-        if(cmd.equals("목록?keywordType=title")) {
-            return "title";
-        }
+        String param = cmd.split("\\?")[1];
+        String paramKey = param.split("=")[0];
+        String paramValue = param.split("=")[1];
 
+        if(paramKey.equals(key)){
+            return paramValue;
+        }
         return "";
     }
 }
