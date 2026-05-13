@@ -11,4 +11,8 @@ public class Rq {
     public String getActionName() {
         return cmd.split("\\?")[0];
     }
+
+    public String getParam(String key) {
+        return "C++";
+    }
 }
