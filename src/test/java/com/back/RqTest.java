@@ -97,4 +97,14 @@ public class RqTest {
         String rst = rq.getParam("keywordType", "");
         assertThat(rst).isEqualTo("");
     }
+
+    @Test
+    // 파라미터 값이 비어있을 경우 빈 문자열을 반환하는지 테스트
+    @DisplayName(value = "명령: 목록?keyword= 일때, rq.getParam(\"keyword\", \"\") -> \"\"")
+    void t11() {
+
+        Rq rq = new Rq("목록?keyword=");
+        String rst = rq.getParam("keywordType", "");
+        assertThat(rst).isEqualTo("");
+    }
 }
