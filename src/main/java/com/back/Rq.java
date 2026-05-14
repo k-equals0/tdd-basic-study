@@ -17,12 +17,18 @@ public class Rq {
     // 목록?keyword=자바
     // 목록?keywordType=title
     // 목록?keyword=자바&keywordType=title
+    // 목록?keyword=
     public String getParam(String key, String defaultValue) {
 
         String params = cmd.split("\\?")[1];
 
         for(String param : params.split("&")){
+            String[] paramBits = param.split("=");
             String paramKey = param.split("=")[0];
+
+            if(paramBits.length == 1){
+                continue;
+            }
             String paramValue = param.split("=")[1];
 
             if(paramKey.equals(key)){
